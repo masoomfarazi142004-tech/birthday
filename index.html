@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Transmission // Happy Birthday</title>
+
+<!-- Photography credit: Unsplash — Imants Kaziļuns (cake), Gaelle Marcel (balloons),
+     Jess Bailey (gift box), BoliviaInteligente (confetti texture). Free to use under the Unsplash License. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="grain"></div>
+
+<!-- ============ TOP HUD BAR ============ -->
+<header class="hud-bar">
+  <div class="hud-left">
+    <span class="hud-dot"></span>
+    <span class="hud-label">BDAY.SYS</span>
+  </div>
+  <div class="hud-center" id="stardate">STARDATE // ---</div>
+  <button class="hud-btn" id="personalizeToggle">⚙ PERSONALIZE</button>
+  
+</header>
+
+<!-- ============ PERSONALIZE PANEL ============ -->
+<aside class="personalize-panel" id="personalizePanel">
+  <h3>Customize transmission</h3>
+  <label>Name
+    <input type="text" id="inputName" placeholder="e.g. Ayesha" maxlength="24" />
+  </label>
+  <label>Message
+    <textarea id="inputMessage" rows="3" maxlength="180" placeholder="Write a wish..."></textarea>
+  </label>
+  <button class="hud-btn primary" id="applyBtn">Apply &amp; close</button>
+</aside>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1702901023420-3774f436879a?auto=format&fit=crop&w=1800&q=60');"></div>
+  <div class="hero-bg-overlay"></div>
+
+  <div class="hero-content" data-depth="0.02">
+    <p class="eyebrow">◆ SIGNAL RECEIVED FROM THE FUTURE ◆</p>
+    <h1 class="glitch-wrap">
+      <span class="glitch" data-text="HAPPY BIRTHDAY">HAPPY BIRTHDAY</span>
+    </h1>
+    <h2 class="hero-name"><span id="nameDisplay">FRIEND</span><span class="cursor-blink">_</span></h2>
+    <p class="hero-message" id="messageDisplay">Another orbit around the sun, complete. Here's to more glitches, more growth, and brighter days ahead.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="celebrateBtn">
+        <span>▶ START CELEBRATION</span>
+      </button>
+      <a class="btn btn-ghost" href="#card">OPEN CARD ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">SCROLL TO EXPLORE <span class="chev">⌄</span></div>
+</section>
+
+<!-- ============ FLOATING 3D GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <p class="section-eyebrow">◆ ARCHIVE // 03 FRAGMENTS</p>
+  <h2 class="section-title">Moments, rendered</h2>
+
+  <div class="gallery-grid">
+
+    <article class="tilt-card" data-depth="0.03">
+      <div class="tilt-inner">
+        <img src="image1.jpeg" alt="Birthday cake with lit candles" loading="lazy" />
+        <div class="tilt-glow"></div>
+        <div class="tilt-caption">
+          <span class="tag">FRAGMENT_01</span>
+          <p>The cake never lies about your age. It just glows brighter.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tilt-card" data-depth="0.05">
+      <div class="tilt-inner">
+        <video id="myVideo" width="100%" autoplay muted loop playsinline>
+    <source src="vedio1.mp4" type="video/mp4">
+</video>
+        <div class="tilt-glow"></div>
+        <div class="tilt-caption">
+          <span class="tag">FRAGMENT_02</span>
+          <p>Every year, a little higher. Every balloon, a little brighter.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tilt-card" data-depth="0.03">
+      <div class="tilt-inner">
+        <img src="image2.jpeg" alt="Wrapped gift box with ribbon and confetti" loading="lazy" />
+        <div class="tilt-glow"></div>
+        <div class="tilt-caption">
+          <span class="tag">FRAGMENT_03</span>
+          <p>Some gifts come wrapped. The best ones just show up.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CANDLE INTERACTION ============ -->
+<section class="candle-section" id="candles">
+  <p class="section-eyebrow">◆ RITUAL // MAKE A WISH</p>
+  <h2 class="section-title">Ignite. Wish. Extinguish.</h2>
+  <p class="section-sub">Tap the button to light the candles, then blow them out when your wish is ready.</p>
+
+  <div class="cake-stage">
+    <div class="cake-photo-wrap">
+      <img src="https://images.unsplash.com/photo-1625649611137-df49dc542f6a?auto=format&fit=crop&w=1000&q=80" alt="Birthday cake" class="cake-photo" />
+      <div class="flames" id="flames">
+        <span class="flame"></span>
+        <span class="flame"></span>
+        <span class="flame"></span>
+        <span class="flame"></span>
+        <span class="flame"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="candle-controls">
+    <button class="btn btn-primary" id="lightBtn">🕯 LIGHT CANDLES</button>
+    <button class="btn btn-ghost" id="blowBtn" disabled>💨 BLOW OUT</button>
+  </div>
+
+  <p class="wish-result" id="wishResult"></p>
+</section>
+
+<!-- ============ FLIP CARD ============ -->
+<section class="card-section" id="card">
+  <p class="section-eyebrow">◆ TRANSMISSION // SEALED</p>
+  <h2 class="section-title">Your birthday card</h2>
+  <p class="section-sub">Tap the card to open it.</p>
+
+  <div class="flip-card" id="flipCard" data-depth="0.04">
+    <div class="flip-inner">
+      <div class="flip-face flip-front">
+        <img src="https://images.unsplash.com/photo-1764385827352-78c20131fd47?auto=format&fit=crop&w=900&q=80" alt="Sealed gift box" />
+        <div class="flip-front-overlay">
+          <span class="tag">TAP TO OPEN</span>
+        </div>
+      </div>
+      <div class="flip-face flip-back">
+        <p class="flip-back-eyebrow">◆ DECODED MESSAGE ◆</p>
+        <p class="flip-back-text" id="flipMessage">Wishing you a year that's louder, brighter, and even more you. Happy birthday!</p>
+        <p class="flip-back-sign">— sent across the timeline, just for you</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  
+  <button class="btn btn-primary" id="footerConfettiBtn">🎉 ONE MORE CELEBRATION</button>
+  <p class="footer-note">TRANSMISSION END // LOOP RECOMMENDED</p>
+  <div id="celebrationGallery" class="celebration-gallery">
+    
+</footer>
+
+<canvas id="confettiCanvas"></canvas>
+<audio id="bgMusic" loop>
+    <source src="audio1.mpeg" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" class="music-btn">
+    🎵
+</button>
+<script src="script.js"></script>
+</body>
+</html>
